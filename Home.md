@@ -71,9 +71,9 @@ Write a script named `flye_assembly.sh` for the genome assembly:
 eval "$(conda shell.bash hook)"
 conda activate flye
 
-flye --nano-raw \
-microcitrus_australasica_nanopore.4.fastq \
---out-dir ./flye_output
+flye --nano-raw microcitrus_australasica_nanopore.4.fastq \
+--out-dir ./flye_output \
+--threads 16
 ```
 
 # 3. Third Step
