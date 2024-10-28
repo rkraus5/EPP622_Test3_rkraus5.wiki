@@ -42,7 +42,7 @@ In a new terminal, copy the resulting .html files to your personal computer for 
 scp rkraus5@login.isaac.tennessee.edu:/lustre/isaac/proj/UTK0318/test3/analysis/rkraus5/1_fastqc/\*html .
 ```
 
-Flye
+# 3. Genome Assembly with `flye`:
 Make a new directory for the `flye` assembly analysis and symbolically link the raw data:
 ```
 mkdir 2_flye
@@ -51,6 +51,29 @@ ln -s /lustre/isaac/proj/UTK0318/test3/raw_data/citrus/microcitrus_australasica_
 ```
 Create a conda environment for `flye` and install the program:
 ```
-conda create -n ...
+conda create -n flye bioconda::flye
 ```
+Write a script named `flye_assembly.sh` for the genome assembly:
+```
+#!/bin/bash
+#SBATCH -J flye_assembly
+#SBATCH -A ISAAC-UTK0318
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=100G
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mail-user=rkraus5@vols.utk.edu
+#SBATCH --mail-type=ALL
+
+eval "$(conda shell.bash hook)"
+conda activate flye
+
+flye --nano-raw \
+microcitrus_australasica_nanopore.4.fastq \
+--out-dir ./flye_output
+```
+
 # 3. Third Step
