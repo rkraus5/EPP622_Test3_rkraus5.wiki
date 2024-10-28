@@ -81,7 +81,7 @@ flye --nano-raw microcitrus_australasica_nanopore.4.fastq \
 # 3. Assembly Statistics with BBMap
 This step will run BBMap's `stats.sh` tool to get summary statistics for the nanopore genome assembly.
 
-Create a new directory and symbolically link the `.fasta` output from the `flye` analysis:
+Create a new directory and symbolically link the `.fasta` output file from the `flye` analysis:
 ```
 mkdir 3_bbmap
 cd 3_bbmap
@@ -96,12 +96,10 @@ conda create -n bbmap bioconda::bbmap
 Write a script for the BBMap stats analysis:
 ```
 #!/bin/bash
-#SBATCH -J flye_assembly
+#SBATCH -J bbmap
 #SBATCH -A ISAAC-UTK0318
 #SBATCH --nodes=1
-#SBATCH --ntasks=1
-#SBATCH --cpus-per-task=16
-#SBATCH --mem=100G
+#SBATCH --cpus-per-task=1
 #SBATCH -p short
 #SBATCH -q short
 #SBATCH -t 03:00:00
@@ -112,4 +110,41 @@ eval "$(conda shell.bash hook)"
 conda activate bbmap
 
 stats.sh in= > .stats
+```
+# 4. Compleasm
+We will use Compleasm to 
+
+First, create a new directory for this analysis and symbolically link the `.fasta` output file from the genome assembly:
+```
+mkdir 4_compleasm
+cd 4_compleasm
+ln -s /lustre/isaac/proj/UTK0318/test3/analysis/rkraus5/2_flye/flye_output/
+```
+
+Create a new environment and install compleasm:
+```
+conda create -n compleasm bioconda::compleasm
+```
+Write a script named `compleasm.sh`:
+```
+#!/bin/bash
+#SBATCH -J compleasm
+#SBATCH -A ISAAC-UTK0318
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=10
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mail-user=rkraus5@vols.utk.edu
+#SBATCH --mail-type=ALL
+
+eval "$(conda shell.bash hook)"
+conda activate compleasm
+compleasm download ___
+compleasm \
+run \
+-a \
+-o \
+-t 10 \
+-l 
 ```
