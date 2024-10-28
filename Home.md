@@ -24,16 +24,16 @@ Write a script for the `fastqc` analysis named `fastqc.sh`:
 #SBATCH -J fastqc
 #SBATCH -A ISAAC-UTK0318
 #SBATCH --nodes=1
-#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=4
 #SBATCH -p short
 #SBATCH -q short
-#SBATCH -t 00:30:00
+#SBATCH -t 03:00:00
 #SBATCH --mail-user=rkraus5@vols.utk.edu
 #SBATCH --mail-type=ALL
 
 module load fastqc
 
-fastqc *.fastq
+fastqc -t 4 microcitrus_australasica_nanopore.4.fastq
 ```
 Then, run the script with `sbactch fastqc.sh`.
 
