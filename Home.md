@@ -151,3 +151,4 @@ run \
 -t 10 \
 -l viridiplantae
 ```
+Run the script with `sbatch compleasm.sh`.
