@@ -18,7 +18,7 @@ mkdir 1_fastqc
 cd 1_fastqc
 ln -s /lustre/isaac/proj/UTK0318/test3/raw_data/citrus/microcitrus_australasica_nanopore.4.fastq .
 ```
-Write a script for the `fastqc` analysis named `fastqc.sh`:
+Write a script for the analysis named `fastqc.sh`:
 ```
 #!/bin/bash
 #SBATCH -J fastqc
@@ -35,7 +35,7 @@ module load fastqc
 
 fastqc -t 4 microcitrus_australasica_nanopore.4.fastq
 ```
-Then, run the script with `sbactch fastqc.sh`.
+Then, run the script with `sbatch fastqc.sh`.
 
 In a new terminal, copy the resulting .html files to your personal computer for inspection:
 ```
