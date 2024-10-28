@@ -77,6 +77,7 @@ flye --nano-raw microcitrus_australasica_nanopore.4.fastq \
 --out-dir ./flye_output \
 --threads 16
 ```
+Run the script with `sbatch flye_assembly.sh`.
 
 # 3. Assembly Statistics with BBMap
 This step will run BBMap's `stats.sh` tool to get summary statistics for the nanopore genome assembly.
@@ -111,6 +112,8 @@ conda activate bbmap
 
 stats.sh in=assembly.fasta > assembly.stats
 ```
+Run the script with `sbatch bbmap.sh` and then look at the stats with `nano assembly.stats`.
+
 # 4. Compleasm
 We will use Compleasm to 
 
