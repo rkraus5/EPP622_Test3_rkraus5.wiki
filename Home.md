@@ -86,7 +86,7 @@ Create a new directory and symbolically link the `.fasta` output file from the `
 ```
 mkdir 3_bbmap
 cd 3_bbmap
-ln -s /lustre/isaac/proj/UTK0318/test3/analysis/rkraus5/2_flye/flye_output/assembly.fasta
+ln -s /lustre/isaac/proj/UTK0318/test3/analysis/rkraus5/2_flye/flye_output/assembly.fasta .
 ```
 
 Create a new environment and install BBMap:
