@@ -43,6 +43,8 @@ scp rkraus5@login.isaac.tennessee.edu:/lustre/isaac/proj/UTK0318/test3/analysis/
 ```
 
 # 3. Genome Assembly with `flye`:
+This step will use 'flye' to assemble the *Microcitrus australasica* genome from the raw nanopore reads.
+
 Make a new directory for the `flye` assembly analysis and symbolically link the raw data:
 ```
 mkdir 2_flye
@@ -76,4 +78,38 @@ flye --nano-raw microcitrus_australasica_nanopore.4.fastq \
 --threads 16
 ```
 
-# 3. Third Step
+# 3. Assembly Statistics with BBMap
+This step will run BBMap's `stats.sh` tool to get summary statistics for the nanopore genome assembly.
+
+Create a new directory and symbolically link the `.fasta` output from the `flye` analysis:
+```
+mkdir 3_bbmap
+cd 3_bbmap
+ln -s /lustre/isaac/proj/UTK0318/test3/analysis/rkraus5/2_flye/flye_output/
+```
+
+Create a new environment and install BBMap:
+```
+conda create -n bbmap bioconda::bbmap
+```
+
+Write a script for the BBMap stats analysis:
+```
+#!/bin/bash
+#SBATCH -J flye_assembly
+#SBATCH -A ISAAC-UTK0318
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=100G
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mail-user=rkraus5@vols.utk.edu
+#SBATCH --mail-type=ALL
+
+eval "$(conda shell.bash hook)"
+conda activate bbmap
+
+stats.sh in= > .stats
+```
