@@ -22,7 +22,7 @@ Write a script for the `fastqc` analysis named `fastqc.sh`:
 ```
 #!/bin/bash
 #SBATCH -J fastqc
-#SBATCH -A ISAAC-UTK0329
+#SBATCH -A ISAAC-UTK0318
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH -p short
