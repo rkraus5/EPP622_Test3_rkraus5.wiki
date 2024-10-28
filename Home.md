@@ -37,6 +37,11 @@ fastqc *.fastq
 ```
 Then, run the script with `sbactch fastqc.sh`.
 
+In a new terminal, copy the resulting .html files to your personal computer for inspection:
+```
+scp rkraus5@login.isaac.tennessee.edu:/lustre/isaac/proj/UTK0318/test3/analysis/rkraus5/1_fastqc/\*html .
+```
+
 Flye
 Make a new directory for the `flye` assembly analysis and symbolically link the raw data:
 ```
