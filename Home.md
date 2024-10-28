@@ -109,7 +109,7 @@ Write a script for the BBMap stats analysis:
 eval "$(conda shell.bash hook)"
 conda activate bbmap
 
-stats.sh in= > .stats
+stats.sh in=assembly.fasta > assembly.stats
 ```
 # 4. Compleasm
 We will use Compleasm to 
