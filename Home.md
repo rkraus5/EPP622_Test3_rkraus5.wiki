@@ -115,7 +115,7 @@ stats.sh in=assembly.fasta > assembly.stats
 Run the script with `sbatch bbmap.sh` and then look at the stats with `nano assembly.stats`.
 
 # 4. Compleasm
-We will use Compleasm to 
+Finally, we will use `compleasm` to evaluate the genome assembly based on the presence of single-copy orthologs.
 
 First, create a new directory for this analysis and symbolically link the `.fasta` output file from the genome assembly:
 ```
