@@ -43,7 +43,7 @@ scp rkraus5@login.isaac.tennessee.edu:/lustre/isaac/proj/UTK0318/test3/analysis/
 ```
 
 # 3. Genome Assembly with `flye`:
-This step will use 'flye' to assemble the *Microcitrus australasica* genome from the raw nanopore reads.
+This step will use `flye` to assemble the *Microcitrus australasica* genome from raw nanopore reads.
 
 Make a new directory for the `flye` assembly analysis and symbolically link the raw data:
 ```
