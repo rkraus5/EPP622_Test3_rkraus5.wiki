@@ -143,11 +143,11 @@ Write a script named `compleasm.sh`:
 
 eval "$(conda shell.bash hook)"
 conda activate compleasm
-compleasm download ___
+compleasm download viridiplantae
 compleasm \
 run \
--a \
--o \
+-a assembly.fasta \
+-o assembly.compleasm \
 -t 10 \
--l 
+-l viridiplantae
 ```
