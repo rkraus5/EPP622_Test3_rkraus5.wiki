@@ -18,7 +18,7 @@ mkdir 1_fastqc
 cd 1_fastqc
 ln -s /lustre/isaac/proj/UTK0318/test3/raw_data/citrus/microcitrus_australasica_nanopore.4.fastq .
 ```
-Write a script for the `fastqc` analysis named `fastqc.sh`, and then run it wish `sbatch fastqc.sh`:
+Write a script for the `fastqc` analysis named `fastqc.sh`:
 ```
 #!/bin/bash
 #SBATCH -J fastqc
@@ -35,6 +35,7 @@ module load fastqc
 
 fastqc *.fastq
 ```
+Then, run the script with `sbactch fastqc.sh`.
 
 Flye
 Make a new directory for the `flye` assembly analysis and symbolically link the raw data:
