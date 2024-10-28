@@ -1,7 +1,50 @@
 Welcome to the EPP622_Test3_rkraus5 wiki!
 
-# 1. First Step
+This is the documentation for Option 1 of Test 3: assembling nanopore reads. 
 
-# 2. Second Step
+# 1. Set Up
+Navigate to the Test 3 Analysis folder and make a personal directory for your work:
+```
+cd /lustre/isaac/proj/UTK0318/test3/analysis
+mkdir rkraus5
+cd rkraus5
+```
+# 2. FastQC
+First, we will run `fastqc` to get some basic info about the nanopore reads, including the number of input reads we will be assembling.
 
+Make a new directory for the `fastqc` analysis and symbolically link the raw nanopore data:
+```
+mkdir 1_fastqc
+cd 1_fastqc
+ln -s /lustre/isaac/proj/UTK0318/test3/raw_data/citrus/microcitrus_australasica_nanopore.4.fastq .
+```
+Write a script for the `fastqc` analysis named `fastqc.sh`, and then run it wish `sbatch fastqc.sh`:
+```
+#!/bin/bash
+#SBATCH -J fastqc
+#SBATCH -A ISAAC-UTK0329
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 00:30:00
+#SBATCH --mail-user=rkraus5@vols.utk.edu
+#SBATCH --mail-type=ALL
+
+module load fastqc
+
+fastqc *.fastq
+```
+
+Flye
+Make a new directory for the `flye` assembly analysis and symbolically link the raw data:
+```
+mkdir 2_flye
+cd 2_flye
+ln -s /lustre/isaac/proj/UTK0318/test3/raw_data/citrus/microcitrus_australasica_nanopore.4.fastq .
+```
+Create a conda environment for `flye` and install the program:
+```
+conda create -n ...
+```
 # 3. Third Step
